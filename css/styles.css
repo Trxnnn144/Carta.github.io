@@ -1,0 +1,273 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #111;
+    color: white;
+    text-align: center;
+}
+
+.screen {
+    display: none;
+    padding: 40px;
+}
+
+.screen.active {
+    display: block;
+}
+
+.hidden {
+    display: none;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 20px;
+    background: #1c1c1c;
+    border-bottom: 1px solid #333;
+}
+
+#puzzle-area {
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+button {
+    padding: 10px 20px;
+    background: crimson;
+    border: none;
+    color: white;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: darkred;
+}
+
+#letter-pieces {
+    display: flex;
+    gap: 10px;
+}
+
+/*============================LOCKS============================*/
+#locks-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.falling-lock {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    opacity: 0.6;
+    background-image: url("../assets/lock.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    animation: fall linear forwards;
+}
+
+/* Estela rosa */
+.falling-lock::after {
+    content: "";
+    position: absolute;
+    top: -90px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 100px;
+    background: linear-gradient(to top, rgba(255,105,180,0.7), transparent);
+    border-radius: 50px;
+}
+
+/* Animación de caída */
+@keyframes fall {
+    from {
+        transform: translateY(-40px);
+    }
+    to {
+        transform: translateY(110vh);
+    }
+}
+
+/*==========CARTAS==========*/
+.memory-board {
+    display: grid;
+    grid-template-columns: repeat(3, 150px);
+    gap: 20px;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.memory-card {
+    width: 150px;
+    height: 210px;
+}
+
+
+.card-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.memory-card.flipped .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    backface-visibility: hidden;
+    border-radius: 8px;
+}
+
+.card-front {
+    transform: rotateY(180deg);
+}
+
+.card-back {
+    background-size: cover;
+}
+
+.memory-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.memory-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+footer {
+    margin-top: 20px;
+}
+
+
+.encouragement {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 15px 25px;
+    border-radius: 12px;
+    font-size: 16px;
+    color: white;
+    background: linear-gradient(135deg, #ff1493, #ff4da6);
+    animation: fadeInOut 3s ease;
+    z-index: 9999;
+    box-shadow: 0 0 15px rgba(255, 20, 147, 0.6);
+}
+
+/* ERROR */
+.error-message {
+    background: linear-gradient(135deg, #b31217, #e52d27);
+}
+
+@keyframes fadeInOut {
+    0% { opacity: 0; transform: translateX(-50%) translateY(10px); }
+    10% { opacity: 1; transform: translateX(-50%) translateY(0); }
+    90% { opacity: 1; }
+    100% { opacity: 0; transform: translateX(-50%) translateY(10px); }
+}
+
+
+
+.math-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 500px;
+    gap: 15px;
+}
+
+.math-container input {
+    padding: 8px;
+    width: 200px;
+    border-radius: 6px;
+    border: none;
+    text-align: center;
+}
+
+
+.symbols {
+    font-size: 24px;
+    letter-spacing: 8px;
+    margin: 20px 0;
+}
+
+
+
+.symbol-puzzle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    text-align: center;
+    margin-top: 40px;
+}
+
+.symbol-title {
+    font-size: 26px;
+}
+
+.symbols {
+    font-size: 30px;
+    line-height: 2;
+    max-width: 800px;
+}
+
+.symbol-input {
+    display: flex;
+    gap: 10px;
+}
+
+
+
+.final-puzzle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    text-align: center;
+    margin-top: 40px;
+}
+
+.volume-control {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    background: rgba(0,0,0,0.5);
+    padding: 8px 12px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 999;
+    color: white;
+    font-size: 14px;
+}
+
+#volume-slider {
+    width: 100px;
+}
